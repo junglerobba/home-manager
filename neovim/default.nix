@@ -98,6 +98,16 @@
         type = "lua";
         config = lib.fileContents ./auto-theme.lua;
       }
+      {
+        plugin = nvim-dap;
+        type = "lua";
+        config = "";
+      }
+      {
+        plugin = nvim-dap-view;
+        type = "lua";
+        config = "";
+      }
     ];
   };
 }
