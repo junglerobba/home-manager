@@ -92,6 +92,22 @@ in
           "T"
           "--simplify-parents"
         ];
+        new-parent = [
+          "squash"
+          "--insert-after"
+          "trunk()"
+          "--insert-before"
+          "M"
+        ];
+        reparent = [
+          "rebase"
+          "--insert-after"
+          "trunk()"
+          "--insert-before"
+          "M"
+          "-r"
+        ];
+
         add-parent = [
           "rebase"
           "-s"
