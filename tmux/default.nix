@@ -20,7 +20,10 @@ in
     mouse = true;
     prefix = "C-Space";
 
-    plugins = with tmuxPlugins; [ yank ];
+    plugins = with tmuxPlugins; [
+      yank
+      urlview
+    ];
 
     extraConfig =
       let
