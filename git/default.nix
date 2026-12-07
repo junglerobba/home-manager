@@ -1,14 +1,19 @@
 {
   pkgs,
-  lib,
   isMac,
-  isNixOs,
+  isLinux,
   ...
 }:
+let
+  package = pkgs.git.override {
+    sendEmailSupport = true;
+    withLibsecret = isLinux;
+  };
+in
 {
   programs.git = {
     enable = true;
-    package = if (!isNixOs) then pkgs.null else pkgs.gitFull;
+    inherit package;
 
     # default in stateVersion >= 25.05
     signing.format = null;
@@ -21,7 +26,7 @@
       sendemail = {
         annotate = "yes";
       };
-      credential.helper = lib.mkIf isMac "osxkeychain";
+      credential.helper = if isMac then "osxkeychain" else "${package}/bin/git-credential-libsecret";
       alias = {
         ignore = "update-index --assume-unchanged";
         unignore = "update-index --no-assume-unchanged";
