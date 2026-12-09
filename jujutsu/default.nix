@@ -8,7 +8,6 @@ let
   aliases = {
     closest_bookmark = rev: "closest_bookmark(${rev})";
     tip = rev: "tip(${rev})";
-    jira_ticket_id = description: "jira_ticket_id(${description})";
   };
 in
 {
@@ -126,12 +125,6 @@ in
       };
       template-aliases = {
         "commit_timestamp(commit)" = "commit.author().timestamp()";
-        "subject_ticket_id" = ''
-          self.description().match(regex:"^\\b[A-Z][A-Z0-9_]+-[1-9][0-9]*")
-        '';
-        "trailer_ticket_id" = ''
-          self.trailers().filter(|t| t.key() == "Ticket")
-        '';
       };
       templates = {
         draft_commit_description = ''
@@ -143,28 +136,6 @@ in
             ),
             "\nJJ: ignore-rest\n",
             diff.git(),
-          )
-        '';
-        git_push_bookmark = ''
-          coalesce(
-            if(
-              trailer_ticket_id.len() == 1,
-              concat(
-                "feature/",
-                trailer_ticket_id.first().value()
-              )
-            ),
-            if(
-              subject_ticket_id.len() > 0,
-              concat(
-                "feature/",
-                subject_ticket_id
-              )
-            ),
-            concat(
-              "push-",
-              change_id.short()
-            )
           )
         '';
       };
