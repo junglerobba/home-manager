@@ -7,7 +7,7 @@ let
   python = python3.withPackages (
     p: with p; [
       aiohttp
-      toml
+      tomlkit
     ]
   );
 in
@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
   src = fetchFromGitHub {
     owner = "flatpak";
     repo = "flatpak-builder-tools";
-    rev = "93ba2962f6ef9cdd7a2f40f48cd6e9864e375346";
-    hash = "sha256-/3CDFR5sDHkB+lxlvy/SesBBBzNln3t+zf5A5l9yqg8=";
+    rev = "9d86d336a39b9af38b86f114b6ce5820fe260f91";
+    hash = "sha256-gKxnXQGICrWMkf3ZtiW694tMTichvdYx9x53P/wkZvE=";
   };
   dontUnpack = true;
   dontBuild = true;
