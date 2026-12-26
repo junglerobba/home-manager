@@ -122,9 +122,25 @@ in
           "-o"
           "M- & mutable()"
         ];
+
+        agit-push = [
+          "util"
+          "exec"
+          "--"
+          (lib.getExe (
+            pkgs.writeShellApplication {
+              name = "jj-agit-push";
+              runtimeInputs = [
+                pkgs.coreutils
+              ];
+              text = builtins.readFile ./agit-push.sh;
+            }
+          ))
+        ];
       };
       template-aliases = {
         "commit_timestamp(commit)" = "commit.author().timestamp()";
+        agit_push_topic = "change_id.short(8)";
       };
       templates = {
         draft_commit_description = ''
