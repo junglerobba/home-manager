@@ -8,6 +8,12 @@ local function handle_os_theme()
     local content = file:read("*line")
     if content ~= "" then
         vim.opt.background = content
+        vim.cmd [[
+            highlight Normal guibg=none
+            highlight NonText guibg=none
+            highlight Normal ctermbg=none
+            highlight NonText ctermbg=none
+        ]]
     end
     file:close()
 end
